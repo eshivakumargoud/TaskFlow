@@ -1,0 +1,2 @@
+create table if not exists jobs(id varchar(36) primary key,kind text not null,value integer not null,priority integer not null,status text not null default 'QUEUED',attempts integer not null default 0,result bigint,owner text,lease_until timestamptz,available_at timestamptz not null default now(),created timestamptz not null default now());
+create index if not exists jobs_queue on jobs(status,priority desc,created);
